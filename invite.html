@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>💘 Digital Date Invite</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background-color: #fff0f5;
+      text-align: center;
+      padding: 50px;
+    }
+    .box {
+      background-color: #ffe4e1;
+      border: 2px dashed #ff69b4;
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 0 10px #ffb6c1;
+    }
+    button {
+      font-size: 16px;
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .yes { background-color: #90ee90; }
+    .no { background-color: #ffcccb; }
+    .maybe { background-color: #fdfd96; }
+    .chocolate { background-color: #d2691e; color: white; }
+    .taken { background-color: #c0c0c0; color: black; }
+    .submit-custom { background-color: #add8e6; }
+
+    #response {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #8b0000;
+    }
+
+    input[type="text"] {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 60%;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>📡 System Message: Date Invitation</h1>
+    <p>Hey Danice! 😊<br>
+    Would you like to meet up for coffee, ice cream, or just some quality awkward cloud-watching?</p>
+
+    <p><strong>Choose your response:</strong></p>
+
+    <button class="yes" onclick="respond('yes')">Yes 💖</button>
+    <button class="no" onclick="respond('no')">No ❌</button>
+    <button class="maybe" onclick="respond('maybe')">Maybe 🤔</button>
+    <button class="chocolate" onclick="respond('chocolate')">If you bring chocolate 🍫</button>
+    <button class="taken" onclick="respond('taken')">I'm already taken 💍</button>
+
+    <hr style="margin: 30px 0;">
+
+    <p><strong>Or type your own answer:</strong></p>
+    <input type="text" id="customInput" placeholder="Type your answer here...">
+    <br>
+    <button class="submit-custom" onclick="submitCustom()">Submit ✉️</button>
+
+    <div id="response"></div>
+  </div>
+
+  <script>
+    function respond(answer) {
+      const responseBox = document.getElementById("response");
+      switch(answer) {
+        case 'yes':
+          responseBox.innerHTML = "🎉 Amazing! Launching smile.exe and charm_module.dll 💕";
+          break;
+        case 'no':
+          responseBox.innerHTML = "💔 System crash... Sadness level: BIOS 😭";
+          break;
+        case 'maybe':
+          responseBox.innerHTML = "⏳ 'Maybe' selected. Running patience protocol... (might take a while)";
+          break;
+        case 'chocolate':
+          responseBox.innerHTML = "🍫 Chocolate detected. Sweetness overload! Date confirmed 😋";
+          break;
+        case 'taken':
+          responseBox.innerHTML = "😢 Oh no... I’m officially jealous that those beautiful eyes are looking at someone else. But lucky them. 👀💔";
+          break;
+        default:
+          responseBox.innerHTML = "🛠️ Unknown response. Please try again.";
+      }
+    }
+
+    function submitCustom() {
+      const customText = document.getElementById("customInput").value.trim();
+      const responseBox = document.getElementById("response");
+
+      if (customText === "") {
+        responseBox.innerHTML = "⚠️ Please type something before submitting.";
+      } else {
+        responseBox.innerHTML = `📬 Custom response received: "<em>${customText}</em>"<br>Processing feelings... 💓`;
+      }
+    }
+  </script>
+
+</body>
+</html>
